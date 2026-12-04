@@ -117,6 +117,30 @@
             display: none;
         }
 
+        .pdf-open {
+            display: none;
+            position: absolute;
+            right: 18px;
+            bottom: 18px;
+            z-index: 4;
+            background: #2c3e50;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        }
+
+        /* iOS Safari cannot scroll an embedded PDF, so offer the native
+           viewer, where continuous scrolling works. */
+        @media (any-pointer: coarse) {
+            .pdf-open {
+                display: inline-block;
+            }
+        }
+
         /* Core Layout Elements */
         .main-container {
             display: flex;
@@ -343,7 +367,7 @@
     <!-- Alert Notification Hook Layer -->
     <div class="mobile-notice" id="mobileNotice">
     <span class="notice-phone">💡 Tipp: ☰ Navigation. (<): zurück zum Menu. Menu scroll: rechten Menu Balken gedrückt halten.</span>
-    <span class="notice-tablet">💡 Tipp: Inhaltsverzeichnis links: suchen oder Kapitel wählen. PDF rechts blättern.</span>
+    <span class="notice-tablet">💡 Tipp: Inhaltsverzeichnis links: suchen oder Kapitel antippen. PDF rechts im Vollbild öffnen.</span>
     </div>
 
     <div class="header-bar">
@@ -708,6 +732,7 @@
 
         <!-- Document Viewer Body Frame -->
         <iframe id="pdfViewer" src="docs/NHK2026.pdf" title="Buchvorschau: Naturheilkunde für den Hausgebrauch (PDF)"></iframe>
+        <a class="pdf-open" href="docs/NHK2026.pdf" target="_blank" rel="noopener">PDF im Vollbild öffnen</a>
     </div>
 
     <script>
