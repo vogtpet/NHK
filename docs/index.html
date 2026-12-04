@@ -766,10 +766,63 @@ document.addEventListener("DOMContentLoaded", function() {
 
         
 
+        // Chapters that have a full HTML page, keyed by PDF start page.
+        // On iPad these open as HTML, where the back-to-contents banner is
+        // visible (Safari cannot show a banner over its native PDF viewer).
+        const chapterPages = {
+            26: "vorwort",
+            30: "einleitung",
+            38: "abmagerung",
+            39: "abzess",
+            40: "akne",
+            44: "akupunkt-massage",
+            45: "allergie",
+            55: "alter",
+            70: "alzheimer",
+            78: "anaemie",
+            80: "angst",
+            83: "appetitlosigkeit",
+            84: "arteriosklerose",
+            88: "arthrose",
+            102: "asthma",
+            105: "atmung",
+            108: "augen",
+            120: "autosuggestion",
+            122: "bandscheiben",
+            131: "bauchmassage",
+            132: "bechterew",
+            134: "blaehungen",
+            136: "blase",
+            141: "blutvergiftung",
+            142: "bronchitis",
+            145: "cholesterin",
+            149: "chronologie",
+            153: "corona",
+            154: "darm",
+            163: "depression",
+            168: "diabetes",
+            176: "dinkel-brot",
+            183: "durchfall",
+            301: "husten-und-heiserkeit",
+            306: "hypertonie-bluthochdruck",
+            355: "kopfschmerzen",
+            504: "sodbrennen",
+            522: "schlaflosigkeit",
+            580: "verstopfung",
+            611: "zecken",
+        };
+
 function goToPage(pageNumber) {
     // Advanced iOS environment and iPad check
     const isIOS = /iPad|iPhone|iPod/.test(navigator.platform) || 
                   (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    const isIPad = /iPad/.test(navigator.userAgent) ||
+                   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    if (isIPad && chapterPages[pageNumber]) {
+        window.location.href = chapterPages[pageNumber] + "/";
+        return;
+    }
 
     if (isIOS) {
         // Safe programmatic dispatch: Forces iOS Safari to treat the click as a real navigation event

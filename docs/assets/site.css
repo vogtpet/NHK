@@ -18,6 +18,11 @@ a { color:#0366d6; }
              font-size:14px; font-weight:600; text-decoration:none; }
 .toc-bar a:hover { text-decoration:underline; }
 
+/* Keep the back-to-contents link visible while reading on tablets. */
+@media (min-width: 601px) and (any-pointer: coarse) {
+  .toc-bar { position:sticky; top:0; z-index:6; }
+}
+
 .wrap { max-width:760px; margin:0 auto; padding:22px 20px 60px; }
 .crumbs { font-size:13px; color:var(--muted); margin-bottom:14px; }
 .crumbs a { color:var(--muted); }
