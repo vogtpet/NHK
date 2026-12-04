@@ -113,6 +113,10 @@
             box-shadow: inset 0 -1px 3px rgba(0,0,0,0.1);
         }
 
+        .notice-tablet {
+            display: none;
+        }
+
         /* Core Layout Elements */
         .main-container {
             display: flex;
@@ -259,6 +263,27 @@
                 transform: translateX(0);
             }
         }
+
+        /* Tablet / touch layout: the sidebar stays visible, so the tip
+           describes the two-column layout instead of the ☰ drawer. */
+        @media (min-width: 601px) and (any-pointer: coarse) {
+            .mobile-notice {
+                display: block;
+            }
+
+            .notice-phone {
+                display: none;
+            }
+
+            .notice-tablet {
+                display: inline;
+            }
+
+            .main-container {
+                height: calc(100% - 84px);
+                height: calc(100dvh - 84px);
+            }
+        }
     </style>
 
     <!-- Structured data (schema.org) -->
@@ -317,7 +342,8 @@
 
     <!-- Alert Notification Hook Layer -->
     <div class="mobile-notice" id="mobileNotice">
-    💡 Tipp: ☰ Navigation. (<): zurück zum Menu. Menu scroll: rechten Menu Balken gedrückt halten.
+    <span class="notice-phone">💡 Tipp: ☰ Navigation. (<): zurück zum Menu. Menu scroll: rechten Menu Balken gedrückt halten.</span>
+    <span class="notice-tablet">💡 Tipp: Inhaltsverzeichnis links: suchen oder Kapitel wählen. PDF rechts blättern.</span>
     </div>
 
     <div class="header-bar">
